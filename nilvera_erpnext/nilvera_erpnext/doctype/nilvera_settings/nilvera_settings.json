@@ -1,7 +1,7 @@
 {
  "actions": [],
  "creation": "2026-12-09 18:00:00.000000",
- "description": "Nilvera sunucularının adresleri (test ve canlı); tüm şirketler için ortak. Şirketin hangi sunucuyu kullandığı ve kimlik bilgileri Nilvera Şirket Ayarları'ndadır.",
+ "description": "Nilvera sunucularının adresleri (test ve canlı); tüm şirketler için ortak. Şirketin hangi sunucuyu kullandığı ve kimlik bilgileri Nilvera Şirket Ayarları'ndadır. Alanlar entegratörün yayımladığı adreslerle dolu gelir ve değiştirilebilir; uygulama yalnız alanlardaki adresi kullanır.",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -21,7 +21,8 @@
    "fieldtype": "Data",
    "options": "URL",
    "label": "Test Sunucusu",
-   "description": "Sonunda / olmadan."
+   "description": "Sonunda / olmadan.",
+   "default": "https://apitest.nilvera.com"
   },
   {
    "fieldname": "servers_column",
@@ -32,7 +33,8 @@
    "fieldtype": "Data",
    "options": "URL",
    "label": "Canlı Sunucu",
-   "description": "Sonunda / olmadan."
+   "description": "Sonunda / olmadan.",
+   "default": "https://api.nilvera.com"
   }
  ],
  "issingle": 1,
