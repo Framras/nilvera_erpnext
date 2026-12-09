@@ -17,7 +17,7 @@ Gönderimin kendisi trebelge'dedir (`trebelge.sending`): kuyruk, GİB şeması v
 3. **Nilvera Settings**: şirket, ortam (Test / Canlı), API anahtarı; **Bağlantıyı Sına** ile doğrulayın, **Etkin** işaretleyin.
 4. **TR GIB eBelge Company Settings → Entegratör**: Nilvera. Onaylı satış faturasında **e-Belge → Entegratöre Gönder**.
 
-Ortamlar: Test `https://apitest.nilvera.com`, Canlı `https://api.nilvera.com`. Test ve canlı ortamın anahtarları ve firma bilgileri ayrıdır.
+Ortamlar: test ve canlı adresleri Nilvera'dan alınır ve Nilvera Ayarları'na girilir; uygulamada adres yazılı değildir. Test ve canlı ortamın anahtarları ve firma bilgileri ayrıdır.
 
 #### License
 

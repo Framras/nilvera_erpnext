@@ -21,8 +21,6 @@
    "fieldtype": "Data",
    "options": "URL",
    "label": "Test Sunucusu",
-   "reqd": 1,
-   "default": "https://apitest.nilvera.com",
    "description": "Sonunda / olmadan."
   },
   {
@@ -34,8 +32,6 @@
    "fieldtype": "Data",
    "options": "URL",
    "label": "Canlı Sunucu",
-   "reqd": 1,
-   "default": "https://api.nilvera.com",
    "description": "Sonunda / olmadan."
   }
  ],

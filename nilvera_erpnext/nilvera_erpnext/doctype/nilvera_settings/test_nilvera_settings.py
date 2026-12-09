@@ -12,15 +12,23 @@ class TestNilveraSettings(IntegrationTestCase):
 		self.assertTrue(frappe.get_meta("Nilvera Settings").issingle)
 		self.assertFalse(frappe.get_meta("Nilvera Company Settings").issingle)
 
-	def test_each_server_has_an_address(self):
-		for environment in ("Test", "Canlı"):
-			with self.subTest(environment=environment):
-				url = server_url(environment)
-				self.assertTrue(url.startswith("https://") and not url.endswith("/"))
+	def test_no_address_is_written_in_the_app(self):
+		"""Addresses are entered in the settings; no field carries one as its default."""
+		for df in frappe.get_meta("Nilvera Settings").fields:
+			with self.subTest(field=df.fieldname):
+				self.assertNotIn("://", df.default or "")
+
+	def test_missing_address_is_reported(self):
+		settings = frappe.get_single("Nilvera Settings")
+		settings.test_url = None
+		settings.save()
+		with self.assertRaises(frappe.ValidationError):
+			server_url("Test")
 
 	def test_a_saved_address_is_used_for_its_server_only(self):
 		settings = frappe.get_single("Nilvera Settings")
 		settings.production_url = "https://canli.example.com/"
+		settings.test_url = "https://test.example.com"
 		settings.save()
 		self.assertEqual(server_url("Canlı"), "https://canli.example.com")
 		self.assertNotEqual(server_url("Test"), "https://canli.example.com")
