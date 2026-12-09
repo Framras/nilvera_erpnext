@@ -21,8 +21,8 @@ class NilveraSettings(Document):
 	def validate(self) -> None:
 		for fieldname in FIELDS.values():
 			url = (self.get(fieldname) or "").strip().rstrip("/")
-			self.set(fieldname, url)
-			if not url.startswith("https://"):
+			self.set(fieldname, url or None)
+			if url and not url.startswith("https://"):
 				frappe.throw(_("{0} https:// ile başlamalı.").format(_(self.meta.get_label(fieldname))))
 
 
@@ -31,6 +31,8 @@ def server_url(environment: str) -> str:
 	fieldname = FIELDS.get(environment)
 	if not fieldname:
 		frappe.throw(_("Bilinmeyen Nilvera ortamı: {0}").format(environment))
-	# a value never saved is the field's default: the server's published address
-	value = frappe.get_cached_doc(SINGLE).get(fieldname) or frappe.get_meta(SINGLE).get_field(fieldname).default
-	return (value or "").rstrip("/")
+	# the field's content only (its default is the published address); nothing is added in code
+	value = (frappe.get_cached_doc(SINGLE).get(fieldname) or "").rstrip("/")
+	if not value:
+		frappe.throw(_("{0} ortamının adresi ayarlarda girilmemiş.").format(environment), title=_(SINGLE))
+	return value

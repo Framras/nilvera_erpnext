@@ -64,6 +64,9 @@ class TestNilvera(test_direct.DirectCase):
 		nilvera = frappe.get_doc(client.SETTINGS, self.company)
 		nilvera.update({"enabled": 1, "environment": "Test", "api_key": "deneme-anahtar"})
 		nilvera.save()
+		server = frappe.get_single("Nilvera Settings")
+		server.test_url = "https://test.example.com"
+		server.save()
 		self.service = FakeNilvera()
 		for name in ("get", "post"):
 			p = patch(f"nilvera_erpnext.client.requests.{name}", getattr(self.service, name))
@@ -81,7 +84,7 @@ class TestNilvera(test_direct.DirectCase):
 		self.assertEqual(record.status, "Gönderildi", record.error)
 		self.assertTrue(record.invoice_number.startswith("DGR") and len(record.invoice_number) == 16, record.invoice_number)
 		[(method, url, call)] = self.service.calls
-		self.assertEqual((method, url), ("POST", "https://apitest.nilvera.com/einvoice/Send/Xml"))
+		self.assertEqual((method, url), ("POST", "https://test.example.com/einvoice/Send/Xml"))
 		self.assertEqual(call["params"], {"Alias": test_direct.MAILBOX})
 		self.assertEqual(call["headers"]["Authorization"], "Bearer deneme-anahtar")
 		ubl = etree.fromstring(call["files"]["file"][1])
@@ -140,8 +143,8 @@ class TestNilvera(test_direct.DirectCase):
 		self.assertEqual(
 			[(m, u, c["json"]) for m, u, c in self.service.calls],
 			[
-				("POST", "https://apitest.nilvera.com/earchive/Send/Xml", None),
-				("POST", "https://apitest.nilvera.com/earchive/Invoices/Email/Send", {"UUID": "ABC", "emailAddresses": ["alici@deneme.com"]}),
+				("POST", "https://test.example.com/earchive/Send/Xml", None),
+				("POST", "https://test.example.com/earchive/Invoices/Email/Send", {"UUID": "ABC", "emailAddresses": ["alici@deneme.com"]}),
 			],
 		)
 
