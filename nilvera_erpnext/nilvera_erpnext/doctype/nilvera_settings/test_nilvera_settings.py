@@ -12,11 +12,12 @@ class TestNilveraSettings(IntegrationTestCase):
 		self.assertTrue(frappe.get_meta("Nilvera Settings").issingle)
 		self.assertFalse(frappe.get_meta("Nilvera Company Settings").issingle)
 
-	def test_no_address_is_written_in_the_app(self):
-		"""Addresses are entered in the settings; no field carries one as its default."""
+	def test_address_defaults_are_full_https_addresses(self):
+		"""A default is only the field's first content: a full https address, without a trailing /."""
 		for df in frappe.get_meta("Nilvera Settings").fields:
-			with self.subTest(field=df.fieldname):
-				self.assertNotIn("://", df.default or "")
+			if df.options == "URL" and df.default:
+				with self.subTest(field=df.fieldname):
+					self.assertTrue(df.default.startswith("https://") and not df.default.endswith("/"))
 
 	def test_missing_address_is_reported(self):
 		settings = frappe.get_single("Nilvera Settings")

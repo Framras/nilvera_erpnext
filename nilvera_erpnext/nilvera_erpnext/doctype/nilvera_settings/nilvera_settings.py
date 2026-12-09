@@ -31,7 +31,7 @@ def server_url(environment: str) -> str:
 	fieldname = FIELDS.get(environment)
 	if not fieldname:
 		frappe.throw(_("Bilinmeyen Nilvera ortamı: {0}").format(environment))
-	# entered in the settings: no address is written in the app
+	# the field's content only (its default is the published address); nothing is added in code
 	value = (frappe.get_cached_doc(SINGLE).get(fieldname) or "").rstrip("/")
 	if not value:
 		frappe.throw(_("{0} ortamının adresi ayarlarda girilmemiş.").format(environment), title=_(SINGLE))
