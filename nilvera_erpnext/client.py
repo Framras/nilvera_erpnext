@@ -3,7 +3,7 @@
 
 """Nilvera's REST API, from its public documentation (developer.nilvera.com) and OpenAPI files:
 one API per service, ``/einvoice``, ``/earchive``, ``/general``, under
-``https://api.nilvera.com`` (live) or ``https://apitest.nilvera.com`` (test).
+the server address entered in Nilvera Ayarları (test or live).
 
 Every request carries ``Authorization: Bearer <API key>``; the key is made in Nilvera's portal
 (API Tanımları → Yeni Anahtar) with the scopes it may use. Refusals are JSON ``{Message,
