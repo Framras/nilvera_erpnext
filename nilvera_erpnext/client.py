@@ -20,8 +20,9 @@ import frappe
 import requests
 from frappe import _
 
-SETTINGS = "Nilvera Settings"
-URLS = {"Test": "https://apitest.nilvera.com", "Canlı": "https://api.nilvera.com"}
+from nilvera_erpnext.nilvera_erpnext.doctype.nilvera_settings.nilvera_settings import server_url
+
+SETTINGS = "Nilvera Company Settings"
 TIMEOUT = 120
 
 
@@ -44,7 +45,7 @@ class Client:
 		api_key = settings.get_password("api_key", raise_exception=False)
 		if not api_key:
 			frappe.throw(_("{0} için Nilvera API anahtarı yok.").format(company), NilveraError, title=_("Nilvera"))
-		return cls(URLS[settings.environment], api_key)
+		return cls(server_url(settings.environment), api_key)
 
 	def get(self, path: str) -> Any:
 		return self._answer(requests.get(self.url + path, headers=self._headers(), timeout=TIMEOUT))
