@@ -1,21 +1,36 @@
 # Copyright (c) 2026, Framras AS and contributors
 # For license information, please see license.txt
 
+"""Nilvera Ayarları: the addresses of Nilvera's test and live servers, shared by every company.
+
+Each company chooses its server (Ortam) and keeps its credentials on Nilvera Company Settings; the client asks
+``server_url`` for that server's address.
+"""
+
+from __future__ import annotations
+
 import frappe
 from frappe import _
 from frappe.model.document import Document
 
+SINGLE = "Nilvera Settings"
+FIELDS = {"Test": "test_url", "Canlı": "production_url"}
+
 
 class NilveraSettings(Document):
 	def validate(self) -> None:
-		if self.enabled and not self.get_password("api_key", raise_exception=False):
-			frappe.throw(_("Etkinleştirmek için API anahtarı gerekli."))
+		for fieldname in FIELDS.values():
+			url = (self.get(fieldname) or "").strip().rstrip("/")
+			self.set(fieldname, url)
+			if not url.startswith("https://"):
+				frappe.throw(_("{0} https:// ile başlamalı.").format(_(self.meta.get_label(fieldname))))
 
 
-@frappe.whitelist(methods=["POST"])
-def test_connection(company: str) -> str:
-	"""Ask Nilvera's web service for the company's details, with the stored credentials; sends no document."""
-	from nilvera_erpnext.client import Client
-
-	frappe.has_permission("Nilvera Settings", "write", doc=company, throw=True)
-	return Client.for_company(company).test_connection(frappe.get_cached_value("Company", company, "tax_id") or "")
+def server_url(environment: str) -> str:
+	"""The address of Nilvera's ``environment`` server ("Test" or "Canlı")."""
+	fieldname = FIELDS.get(environment)
+	if not fieldname:
+		frappe.throw(_("Bilinmeyen Nilvera ortamı: {0}").format(environment))
+	# a value never saved is the field's default: the server's published address
+	value = frappe.get_cached_doc(SINGLE).get(fieldname) or frappe.get_meta(SINGLE).get_field(fieldname).default
+	return (value or "").rstrip("/")
