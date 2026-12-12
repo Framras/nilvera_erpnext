@@ -1,0 +1,45 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Nilvera</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Nilvera \\u015eirket Ayarlar\\u0131\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Nilvera Ayarlar\\u0131\", \"col\": 3}}, {\"id\": \"p0\", \"type\": \"paragraph\", \"data\": {\"text\": \"Nilvera yaln\\u0131z ba\\u011flant\\u0131d\\u0131r: gelen ve giden e-Belgeler e-Belge men\\u00fcs\\u00fcndedir.\", \"col\": 12}}]",
+ "creation": "2026-12-12 18:30:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "send",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Nilvera",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-12-12 18:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nilvera ERPNext",
+ "name": "Nilvera",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Nilvera Şirket Ayarları",
+   "link_to": "Nilvera Company Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Nilvera Ayarları",
+   "link_to": "Nilvera Settings",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Nilvera",
+ "type": "Workspace"
+}
